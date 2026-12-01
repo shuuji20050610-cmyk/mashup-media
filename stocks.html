@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注目銘柄｜週刊 3社モビリティ・レビュー</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="mast">
+    <div class="kicker">MASHUP MEDIA — TOYOTA / HONDA / NISSAN</div>
+    <h1>週刊 3社モビリティ・レビュー</h1>
+    <div class="issue">創刊号 2026年11月30日（月）｜学習用・非公開推奨</div>
+    <div class="issue" id="stamp"></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">特集</a>
+    <a href="outlook.html">2027年見通し比較</a>
+    <a href="stocks.html" aria-current="page">注目銘柄</a>
+    <a href="about.html">更新履歴・使い方</a>
+  </nav>
+  <div class="ticker" id="ticker"></div>
+</header>
+
+<main class="wrap">
+<article>
+  <span class="cat">注目銘柄｜指標カード</span>
+  <h2 class="title">トヨタ・ホンダ・日産を<br>ROE・PER・PBR・配当利回りで比べる</h2>
+  <p class="lede">3社とも同じ「輸送用機器」だが、数字の顔つきはまるで違う。PBR1倍を超えたトヨタ、配当利回り4%近いホンダ、PBR0.2倍を下回る日産。数字の意味を読み、最後は自分で検算する。</p>
+  <p class="meta" id="asof"></p>
+
+  <div class="cards" id="cards"></div>
+
+  <h3>一覧表（提出用）</h3>
+  <div class="tbl-wrap"><table id="tbl"></table></div>
+  <p class="note">PER＝株価÷予想EPS、PBR＝株価÷実績BPS、配当利回り＝予想配当÷株価、益回り＝予想EPS÷株価。株価以外の元データは各カードの出典を参照。</p>
+
+  <h3>図：PBRの比較</h3>
+  <figure>
+    <figcaption>PBR（倍）— 1倍が「解散価値」の目安</figcaption>
+    <div class="bars" id="pbrbars"></div>
+  </figure>
+
+  <h3>検算：PER × ROE ≒ PBR</h3>
+  <p>PBR＝株価÷BPS＝（株価÷EPS）×（EPS÷BPS）＝PER×ROE。<b>同じ期のEPSを使ったROE（予想ROE＝予想EPS÷BPS）で掛けると、PBRとぴったり合う。</b>実績ROEで掛けると、トヨタは近い値になるが、前期が赤字だったホンダと日産はマイナスになり合わない。AIが出した指標をうのみにせず、どの期の数字かを確かめる理由がここにある。</p>
+  <div class="tbl-wrap"><table id="chk"></table></div>
+
+  <h3>今いちばん買いたい銘柄：トヨタ</h3>
+  <div class="pull" style="text-align:left;font-size:17px">
+    トヨタ。実績ROEが10.15%と目安の8%を上回り、3社で唯一稼ぐ力が十分にある。それでもPERは11.1倍で、東証プライム平均の18.9倍より低い。益回り9.0%も国債利回りを大きく上回る。
+  </div>
+  <p class="note">2026年11月27日終値ベースの指標による学習用の判断。投資助言ではありません。</p>
+
+  <h3>3社の数字をどう読むか</h3>
+  <dl class="gloss">
+    <dt>トヨタ</dt><dd>実績ROE10%台で目安の8%を上回り、PBRも1倍超。PERは市場平均より低く、稼ぐ力の割に株価は高くない形。</dd>
+    <dt>ホンダ</dt><dd>前期はEV関連損失で赤字。今期の回復が見込めればPBR0.56倍・配当利回り約4%が目を引くが、予想ROEは約4%と低い。</dd>
+    <dt>日産</dt><dd>PBR0.19倍は解散価値の2割以下。無配で、予想EPSが小さいためPERは40倍台と高く見える。PERが低いほど割安、とは限らない例。</dd>
+  </dl>
+
+  <div class="src" id="srcs"></div>
+</article>
+</main>
+
+<footer>本メディアは授業「AIを用いた資産形成」の学習用です。投資助言ではありません。数字は必ず出典で確認し、投資判断はご自身で行ってください。</footer>
+<script src="data/stocks.js"></script>
+<script src="data/changelog.js"></script>
+<script src="data/news.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const {S,f,calc} = window.M;
+const mk = S.market, sec = S.sectorAvg;
+document.getElementById("asof").textContent =
+  `株価：${S.asOf} 東証終値。比較基準：${mk.label} PER ${mk.per}倍・PBR ${mk.pbr}倍（${mk.date}、${mk.source}）。${sec.label}：${sec.note}。`;
+
+function comment(s,c){
+  const perTxt = c.per===null ? "PERは算出不可" : (c.per < mk.per ? `PER ${f(c.per,1)}倍は市場平均${mk.per}倍より低い` : `PER ${f(c.per,1)}倍は市場平均${mk.per}倍より高い`);
+  const pbrTxt = c.pbr < 1 ? `PBR ${f(c.pbr,2)}倍で1倍割れ` : `PBR ${f(c.pbr,2)}倍で1倍超`;
+  return `${perTxt}。${pbrTxt}（業種平均は未確認のため空欄）。`;
+}
+
+document.getElementById("cards").innerHTML = S.items.map(s=>{
+  const c = calc(s);
+  return `<div class="card" style="--c:${s.color}">
+    <h4>${s.name}</h4><div class="code">東証プライム ${s.code}</div>
+    <div class="price">${f(s.price, s.price<1000?1:0)}<small> 円（${s.priceDate}終値）</small></div>
+    <div class="kv">
+      <div data-tip="${s.roeNote}">ROE（実績）</div><div class="${s.roeA<0?'ng':''}">${f(s.roeA,2)}%</div>
+      <div data-tip="予想EPS÷BPS">ROE（予想）</div><div>${f(c.roeF,2)}%</div>
+      <div data-tip="${s.epsNote}">PER（予想）</div><div>${f(c.per,2)}倍</div>
+      <div data-tip="${s.bpsNote}">PBR（実績）</div><div>${f(c.pbr,2)}倍</div>
+      <div data-tip="${s.dpsNote}">配当利回り（予想）</div><div>${f(c.yld,2)}%</div>
+      <div data-tip="PERの逆数">益回り</div><div>${f(c.ey,2)}%</div>
+      <div>業種平均との差</div><div class="blank">—</div>
+    </div>
+    <div class="comment">${comment(s,c)}</div>
+  </div>`;
+}).join("");
+
+document.getElementById("tbl").innerHTML =
+  `<thead><tr><th>銘柄</th><th class="num">株価(円)</th><th class="num">ROE実績</th><th class="num">ROE予想</th><th class="num">PER</th><th class="num">PBR</th><th class="num">配当利回り</th><th>取得日</th></tr></thead><tbody>` +
+  S.items.map(s=>{const c=calc(s);return `<tr><td>${s.name}</td><td class="num">${f(s.price,s.price<1000?1:0)}</td><td class="num">${f(s.roeA,2)}%</td><td class="num">${f(c.roeF,2)}%</td><td class="num">${f(c.per,2)}倍</td><td class="num">${f(c.pbr,2)}倍</td><td class="num">${f(c.yld,2)}%</td><td>${s.priceDate}</td></tr>`}).join("") +
+  `<tr><td>${sec.label}</td><td class="num blank">—</td><td class="num blank">—</td><td class="num blank">—</td><td class="num blank">—</td><td class="num blank">—</td><td class="num blank">—</td><td class="blank">未確認</td></tr></tbody>`;
+
+const maxP = Math.max(...S.items.map(s=>calc(s).pbr), 1.2);
+document.getElementById("pbrbars").innerHTML = S.items.map(s=>{const c=calc(s);
+  return `<div>${s.name.replace(/（.*）/,"")}</div><div class="bar-track"><div class="bar" style="width:${c.pbr/maxP*80}%;background:${s.color}" data-tip="${s.name} PBR ${f(c.pbr,2)}倍"><span class="bar-val">${f(c.pbr,2)}倍</span></div></div>`}).join("")
+  + `<div class="note">参考</div><div class="note">PBR 1.00倍＝解散価値 ／ 市場平均 ${mk.pbr}倍</div>`;
+
+document.getElementById("chk").innerHTML =
+  `<thead><tr><th>銘柄</th><th class="num">PER</th><th class="num">予想ROE</th><th class="num">PER×予想ROE</th><th class="num">PBR</th><th>判定</th><th class="num">PER×実績ROE</th></tr></thead><tbody>` +
+  S.items.map(s=>{const c=calc(s); const ok=Math.abs(c.chkF-c.pbr)/c.pbr<0.03;
+    return `<tr><td>${s.name}</td><td class="num">${f(c.per,2)}</td><td class="num">${f(c.roeF,2)}%</td><td class="num">${f(c.chkF,3)}</td><td class="num">${f(c.pbr,3)}</td><td class="${ok?'ok':'ng'}">${ok?'✓ 一致':'✗ ずれ'}</td><td class="num">${f(c.chkA,3)}</td></tr>`}).join("") + `</tbody>`;
+
+document.getElementById("srcs").innerHTML = "<b>出典</b><br>" + S.items.map(s=>
+  `<b>${s.name}</b>：` + s.sources.map(([t,u])=>`<a href="${u}">${t}</a>`).join(" ／ ")).join("<br>")
+  + `<br><b>市場平均</b>：<a href="${mk.url}">${mk.source}</a><br>${S.priceSource}`;
+</script>
+</body>
+</html>

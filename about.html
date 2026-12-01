@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>更新履歴・使い方｜週刊 3社モビリティ・レビュー</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="mast">
+    <div class="kicker">MASHUP MEDIA — TOYOTA / HONDA / NISSAN</div>
+    <h1>週刊 3社モビリティ・レビュー</h1>
+    <div class="issue">創刊号 2026年11月30日（月）｜学習用・非公開推奨</div>
+    <div class="issue" id="stamp"></div>
+  </div>
+  <nav class="tabs">
+    <a href="index.html">特集</a>
+    <a href="outlook.html">2027年見通し比較</a>
+    <a href="stocks.html">注目銘柄</a>
+    <a href="about.html" aria-current="page">更新履歴・使い方</a>
+  </nav>
+  <div class="ticker" id="ticker"></div>
+</header>
+<main class="wrap">
+<article>
+  <span class="cat">編集部より</span>
+  <h2 class="title">更新履歴（変わったことを3行で）</h2>
+  <ul class="log" id="log"></ul>
+
+  <h3>自動更新のしくみ</h3>
+  <dl class="gloss">
+    <dt>株価・指標</dt><dd>GitHub Actions が毎週月曜 8:00（日本時間）に3社の終値を取得し、PER・PBR・配当利回り・検算を再計算して公開します（<code>.github/workflows/weekly-update.yml</code>）。</dd>
+    <dt>ニュース</dt><dd>同じタイミングで各社の直近7日のニュース見出しを3件ずつ取り込み、特集ページの「今週のニュース」に載せます。</dd>
+    <dt>更新履歴</dt><dd>毎回「株価・ニュース・検算」で何が変わったかを3行でこのページに追記します。</dd>
+    <dt>記事・見通し</dt><dd>AIの定期実行タスクで、各社の新しいレポートやニュースを確認し、記事と比較表を書き換えます（指示文は <code>UPDATE_PROMPT.md</code>）。</dd>
+    <dt>検算</dt><dd>注目銘柄ページで PER×予想ROE と PBR が3%以内で一致するかを自動判定します。</dd>
+  </dl>
+
+  <h3>読むときの約束</h3>
+  <dl class="gloss">
+    <dt>出典を開く</dt><dd>数字の横の出典URLを自分で開き、日付を確かめる。</dd>
+    <dt>期をそろえる</dt><dd>実績ROEと予想PERを掛けるとずれる。どの期の数字か確認する。</dd>
+    <dt>自分で判断</dt><dd>このメディアは学習用。投資判断は自分で行い、公開・共有はしない。</dd>
+  </dl>
+</article>
+</main>
+<footer>本メディアは授業「AIを用いた資産形成」の学習用です。投資助言ではありません。</footer>
+<script src="data/stocks.js"></script>
+<script src="data/changelog.js"></script>
+<script src="data/news.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
