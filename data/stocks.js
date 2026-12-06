@@ -1,8 +1,8 @@
 // 注目3銘柄のデータ（毎週月曜 8:00 JST に GitHub Actions が株価を更新）
 // 株価以外（EPS・BPS・配当・ROE）は決算発表のたびに見直す（UPDATE_PROMPT.md 参照）
 window.STOCKS = {
-  "asOf": "2026-12-01",
-  "updatedAt": "2026-12-01 13:26 JST",
+  "asOf": "2026-12-04",
+  "updatedAt": "2026-12-07 08:35 JST",
   "priceSource": "各社株価は東証終値（松井証券・SMBC日興証券・株探で確認）",
   "market": {
     "label": "東証プライム平均（単純）",
@@ -25,8 +25,8 @@ window.STOCKS = {
       "code": "7203",
       "name": "トヨタ自動車",
       "color": "var(--s-toyota)",
-      "price": 3416.0,
-      "priceDate": "2026-12-01",
+      "price": 3474.0,
+      "priceDate": "2026-12-04",
       "epsF": 304.3,
       "epsNote": "会社予想 2027年3月期（11/5上方修正後・純利益3兆5,700億円）",
       "bps": 3179.34,
@@ -59,8 +59,8 @@ window.STOCKS = {
       "code": "7267",
       "name": "本田技研工業（ホンダ）",
       "color": "var(--s-honda)",
-      "price": 1823.0,
-      "priceDate": "2026-12-01",
+      "price": 1834.0,
+      "priceDate": "2026-12-04",
       "epsF": 128.4,
       "epsNote": "会社予想純利益5,000億円（11/10修正）÷自己株除く株数 約38.9億株で算出。松井証券の予想PER13.83倍と一致",
       "bps": 3175.29,
@@ -93,8 +93,8 @@ window.STOCKS = {
       "code": "7201",
       "name": "日産自動車",
       "color": "var(--s-nissan)",
-      "price": 267.7,
-      "priceDate": "2026-12-01",
+      "price": 241.0,
+      "priceDate": "2026-12-04",
       "epsF": 5.72,
       "epsNote": "会社予想 2027年3月期（純利益200億円・据え置き）",
       "bps": 1394.83,

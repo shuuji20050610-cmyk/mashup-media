@@ -1,65 +1,65 @@
 // 各社の直近7日のニュース見出し（毎週月曜に自動取得。初回は手動で登録）
 window.NEWS = {
-  "updated": "2026-12-01 13:26 JST",
+  "updated": "2026-12-07 08:35 JST",
   "items": {
     "7203": [
       {
-        "title": "NX",
-        "source": "global.toyota",
-        "date": "2026-11-26",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBQM2xpUU02YXRDcHk3SVhOV1RHbURvTWVTVU1nYWhKWHc2NWpwSG5SQlB5V01YaVk3eE5BZ0xnNHF1R3FrM2RjYUFHc1VaZ2hLbFdBT0VSeWY1QzQ?oc=5"
+        "title": "トヨタが手元資金5割圧縮 企業「眠る180兆円」を投資や株主還元に",
+        "source": "日本経済新聞",
+        "date": "2026-12-02",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9JRUVXdng4dzlmdXdvaE9pNG9oZVJtd1FLN1YwSlVqTEJGSzVLRmJIclZIUzZhMGIzeW8tb0pfdkl3dExqUzl1WFktclZ3cmNPNTN3NkhhaHV0c1JjQVRfUVBjX0g1MTVvV29Ccg?oc=5"
       },
       {
-        "title": "トヨタがＥＶ電池工場を３度目延期、大きな計画見直しの可能性…ＨＶ向け電池や車両製造も含めて検討と説明",
-        "source": "Yahoo!ニュース",
-        "date": "2026-11-28",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1BSDJVMGxXdXNxUGpIRVFNTmlJRW5rY1FVM0E1bUtKN0t4alNjRmw3T19Sb2w0XzRlQzhZekVvZjAtblNKbnZzV1lXdy1ILTVRMnRRa2xmVUkwS2F5YXQ1RTIzY2o0TXphYWZjbFk2Q0cxU1NKck9KZEEtLW9EWUE?oc=5"
+        "title": "トヨタ自動車－中央発條 観戦記（愛知県新春選抜リーグ戦出場チーム決定トーナメント） : 愛知野球通信＋",
+        "source": "タグマ！",
+        "date": "2026-12-02",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5nN1FuZkFhRnJJRnNYOTlPMDVBNjFKVnFBeXVFZkt6eVlHOGtKYUQzcjhUclhZRkN4ZHJJeUh6bnZhakJ3bDNCUU1VRTB5SWhLaEdLb3hRWnNpR09lendGbVFPOHhKUQ?oc=5"
       },
       {
-        "title": "トヨタと日産、工場停止を延長 安全や物流考慮、地震の影響拡大",
-        "source": "山陽新聞",
-        "date": "2026-11-27",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5CamV2cU9NYnplUTZORC1BbWVCSE9JM01SXzM1c1A3NjdDMlU2SHpicThFY1ZyeHRNVEJ3RUM2UVpRNGlZZHR3UVBqbHdJejZKbXF2UmxxYWMzaUNhaURSSGpWQnhJT1E?oc=5"
+        "title": "【女子バスケ】大神雄子HC率いるトヨタ自動車が5連勝 9勝1敗で首位キープ、アイシンは開幕から泥沼の10連敗",
+        "source": "TBS NEWS DIG",
+        "date": "2026-11-30",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1GMHVHbVJ3dVZOajBMbk9KZEd5Tmw3VXVzZEVHYlRpZXVvU1BOY0NUSHpMVVdlTlpOUklZM1hLQUJSdS1jcEFONVpmRmp0a25neHFUY3laaw?oc=5"
       }
     ],
     "7267": [
       {
-        "title": "ホンダ【7267】：掲示板",
+        "title": "ホンダ【7267】：株価・株式情報（夜間PTS含む）",
         "source": "Yahoo!ファイナンス",
-        "date": "2026-11-27",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKX2lsXzNlRkEyR1JLN2I4NW03emlOM1dpMjNXWWRFZDZZV0tMb3Fwd05RUzRvanNVNTlKMGdwWWdvRGFsaXpTaTFMVWdsV2ZvRXhPZ0JjaTZhZw?oc=5"
+        "date": "2026-12-04",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51QllHdllFUXNVTzNRWkZJdGN5eHVSNmVRbWt0NnFLbmJPNDF5dldtUVlTazQ5NTkxTUhzaG9lRmJRZEVjLUtFU2RWT3ptTzRqUkE?oc=5"
       },
       {
-        "title": "「Acura INTEGRA Type S」用純正アクセサリーを発売",
+        "title": "Honda「N-BOX」用純正アクセサリー 人気アイテムランキング | Honda Access | 広報発表",
         "source": "本田技研工業株式会社",
-        "date": "2026-11-27",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4zUDdNMDdDeWt4LWlTVU9ZaFl1djVnUngzdFNVczEweG9CUmE1Z2lLYng5by1GOHRBVzFweGgzbmZVYmZCWjllVUtwVDZwSkM1cFpKVzctTDJlRDNTMDlOS2hCRkV4aGUtaW9QSS1RNjZoVjBJ?oc=5"
+        "date": "2026-12-03",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NZTBuMHROTjRqU21MdXhKR1VvcHpGUnYxUFRTNDlRNnR5aUxFVkEzS1RjUndJdEY1ZXdVZTZNUzYwWTN3OEd1TXR6aElHSE9SWUVxLXRPU01vR1NrdXlsbThBSVdEeExHLTl6Mg?oc=5"
       },
       {
-        "title": "「Acura INTEGRA Type S」を2026年12月に発売 | Honda 企業情報サイト",
-        "source": "Honda Global",
-        "date": "2026-11-26",
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9qa1FJZUJKd3pWbE9peS1fa0pjbmZGSEpJZTJQeGttcGc5ek5oT3dmdDBOVjRIb09LdmotaFJvRDJvaFdGdGYteEg2ajNxZHhPeWI4a3BKS0J1YjlhZGdQVWd2RzE?oc=5"
+        "title": "ホンダ社長に49歳・四竈真人取締役 三部敏宏社長は会長で調整",
+        "source": "日本経済新聞",
+        "date": "2026-12-05",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB3ekM4VC04MzM3UnhnNXFEelRtTXJUcndVLTJ4TjJyQWNfS1JzQVpna2t1SUZFbGNiWGswM1RSSVg0ZGJfSER2YmFyVWdVLTV6SzBuWTlua25VdHNZTFdGc0w5RE45UHhDc3Rkcg?oc=5"
       }
     ],
     "7201": [
       {
-        "title": "Let's Talk Vision | エピソード3 | 会社情報 | 日産自動車企業情報サイト",
-        "source": "Nissan Global",
-        "date": "2026-11-30",
-        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1OWEZHNHVzZTRHUjNQSTVoMFRRa1FoOGJ3V1lPbGRfSTJ3SDlVekk5bFZmRXUtOF9naUtVY2ZYbVZVZTlra1ZNNmhFME1WTkdVNkhVUUpoY010ZVBIVS1GNlI5Q0FiMGpvaXllU1F0X3Y?oc=5"
-      },
-      {
-        "title": "日産自動車(株)【NSANY】：株価・株式情報",
+        "title": "日産自動車(株)【7201】：株価・株式情報（夜間PTS含む）",
         "source": "Yahoo!ファイナンス",
-        "date": "2026-12-01",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5pT0tiU3A3d3ZwRG1WZ0hKNVZlRm1jc3Bhc05Ha3lnNzFkT1BkWUtQc3dLZHF3YlByUldVd1ZuenBXUWdCWF9uTXFCS3B6OGRC?oc=5"
+        "date": "2026-12-04",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9qNzFSX0ZTeVdFM1dnTWo5aDRUVVNwdVFpWGlkeXdwYXJnYTNTMm00N19UN3ZOOXpUR0l2eG5yUnFjM0lydGxiaEI1bkVDMU84S0E?oc=5"
       },
       {
-        "title": "日産メキシコ工場売却へ ベトナムEVビンファストに590億円で",
-        "source": "日本経済新聞",
-        "date": "2026-11-30",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBIX0hORktzTFI0OHBLZ1M4M0pyMHF4WWlvU3dYdTlfSDd3RmMwM2VOaWZXUnVGRGcwY2ktX1doQXFQYnRobzRfT1J5NmI3OGlfWURGNC1rT05Ba2VqcE1lX0ZUN1gyd2s0MzdLeQ?oc=5"
+        "title": "日産自動車大学校、「ニスモフェスティバル2026」で「マッチのマーチ」などの車両を展示 「KONDO RACING」近藤真彦監督らのトークショーも実施",
+        "source": "Car Watch",
+        "date": "2026-12-03",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBvaDNabF82bTdGWTF6WFpHMnFrdFRKcHBfMXNTVS1kSVNjM2pNM2xGVVZjMmU3YXBJRE10VFlUQ2VrVW9oZjF1bFZuM25mOV96R2l0NHphY2NBaEFYVVlaOXkxa2M?oc=5"
+      },
+      {
+        "title": "日産自動車、ラテンアメリカ市場に電動車ラインアップを拡充",
+        "source": "日産自動車ニュースルーム",
+        "date": "2026-12-01",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1hN1BaU3doNXVHREszLUwzbjlzVmZHaXBaNVBwcUxXRU1PaldIWDUyYTdlcXRQbWdBVmotS2RvN0NOT2Q0MVROejgwZXBXVXV3dEpPUzdQUHAzVS13WEI3SFpKQ01aU00?oc=5"
       }
     ]
   }
