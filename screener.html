@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ファーストリテイリングと衣料小売の割安株スクリーナー</title>
+<meta name="claude:search" content="ファーストリテイリングを担当銘柄に、衣料・靴の小売9社を並べた割安株スクリーナー。PER・PBR・ROE・配当利回り・ネットキャッシュ比率の条件をスライダーや流派のボタンで変えると、条件に合う会社に印が付く。ネットキャッシュ比率の検算と、投資したい1銘柄（ワークマン）を選んだ理由も載せた授業課題のページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--mute:light-dark(#5b6170,#a3a9b6);--line:light-dark(#dfe2e8,#2a2f39);--red:light-dark(#c1121f,#ff5a64);--blue:light-dark(#0b4f8a,#6fb3f0);--wash:light-dark(#f4f6f9,#171b22);--hit:light-dark(#fdeced,#2b1518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Literata","Noto Serif JP",serif;font-weight:700;line-height:1.15;text-wrap:balance}
+.n{font-family:"Literata",serif;font-variant-numeric:tabular-nums lining-nums}
+.w{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:44px 0}
+a{color:var(--blue)}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);padding:28px 0 22px}
+.kick{color:var(--mute);font-size:14px;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);margin:8px 0 12px;max-width:22em}
+.lead{max-width:46em;margin:0;font-size:17px}
+.ref{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;color:var(--mute)}
+</style>
+<header><div class="w">
+  <p class="kick">AIを用いた資産形成　第3回　割安株スクリーナー｜株価 2026年12月11日終値｜財務 各社の直近本決算</p>
+  <h1>担当銘柄ファーストリテイリングのPERは41倍。同業9社のどこよりも高い</h1>
+  <p class="lead">衣料・靴・子ども服の小売10社を、講義の物差し（PER・PBR・ROE・配当利回り・ネットキャッシュ比率）で並べました。流派のボタンを押すか、スライダーで条件を決めると、すべての条件に合う会社に赤い印が付きます。表の見出しを押すと並べ替えられます。</p>
+  <div class="ref"><span>ファストリ PER <b class="n">41.2</b>倍 ／ 同業9社の中央値 <b class="n">15.1</b>倍</span><span>ファストリ NC比率 <b class="n">0.06</b> ／ 西松屋 <b class="n">0.46</b></span></div>
+</div></header>
+
+<style>
+#screen{padding-top:28px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button,select{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.mine{border-color:var(--red);color:var(--red)}
+button.mine[aria-pressed=true]{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+@media(max-width:900px){.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ctl{grid-template-columns:minmax(0,1fr)}}
+.c{padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+.c label{display:flex;justify-content:space-between;gap:8px;font-size:14px;align-items:baseline}
+.c output{font-family:Literata,serif;font-weight:700;font-size:17px;white-space:nowrap;color:var(--mute)}
+.c.on output{color:var(--red)}
+.c small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+input[type=range]{width:100%;height:40px;accent-color:var(--red);margin:0}
+.res{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:20px 0 8px}
+.res b{font-family:Literata,serif;font-size:clamp(34px,5vw,50px);line-height:1;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:9.5em}
+thead th{border-bottom:2px solid var(--ink);font-size:13px;color:var(--mute);font-weight:500;vertical-align:bottom}
+thead th button{border:0;padding:0;min-height:36px;font-size:13px;color:inherit;background:none;text-align:inherit}
+thead th[aria-sort] button{color:var(--ink);font-weight:700}
+tr.hit td{background:var(--hit)}
+tr.hit td:first-child{box-shadow:inset 5px 0 0 var(--red)}
+tr.me td:first-child{box-shadow:inset 5px 0 0 var(--blue)}
+td .nm{font-weight:700}td .cd{display:block;color:var(--mute);font-size:12.5px}
+td.ok{color:var(--red);font-weight:700}
+.tag{font-size:12px;padding:0 5px;border-radius:2px;margin-left:4px;font-weight:500}
+.tag.me{background:var(--blue);color:#fff}.tag.pk{background:var(--red);color:#fff}
+.foot{color:var(--mute);font-size:13.5px;margin-top:10px}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<section id="screen"><div class="w">
+  <div class="pre" role="group" aria-label="流派の条件">
+    <button type="button" class="mine" data-p="mine" aria-pressed="false">わたしの条件（質と現金）</button>
+    <button type="button" data-p="graham" aria-pressed="false">グレアム（シケモク）</button>
+    <button type="button" data-p="buffett" aria-pressed="false">バフェット</button>
+    <button type="button" data-p="kiyohara" aria-pressed="false">清原</button>
+    <button type="button" data-p="none" aria-pressed="true">条件をすべて外す</button>
+  </div>
+  <div class="ctl" id="ctl"></div>
+  <div class="res" aria-live="polite"><b id="hits">—</b><span id="hitn"></span></div>
+  <div class="scroll"><table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="foot">青い線は担当銘柄、「投資先」は自分が選んだ銘柄。スライダーを一番端（「条件なし」）にすると、その指標は絞り込みに使いません。投資有価証券は今回の資料で金額が確認できず0で計算したため、NC比率は実際よりやや低めに出ることがあります。</p>
+</div></section>
+
+<style>
+#mine{background:var(--wash)}
+.cond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 0}
+@media(max-width:760px){.cond{grid-template-columns:minmax(0,1fr)}}
+.cond div{background:var(--bg);padding:14px 16px;border-top:3px solid var(--red)}
+.cond b{font-family:Literata,serif;font-size:22px}
+.cond p{margin:4px 0 0;font-size:14.5px}
+h2{font-size:clamp(24px,3vw,34px);margin:0 0 8px}
+.sub{color:var(--mute);font-size:14.5px;margin:0;max-width:52em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+.three article{background:var(--bg);padding:16px 18px}
+.three h3{font-size:19px;margin:0 0 6px}
+.three dl{margin:0;font-size:14.5px}.three dt{font-weight:700;margin-top:8px}.three dd{margin:0}
+</style>
+<section id="mine"><div class="w">
+  <h2>わたしの流派はバフェット寄り。「稼ぐ力」と「手元の現金」を両方見る</h2>
+  <p class="sub">良い会社を適正な値段で買う（バフェット）を軸に、下がりにくさの目安として清原のネットキャッシュ比率を足しました。「わたしの条件」ボタンで再現できます。</p>
+  <div class="cond">
+    <div><b class="n">ROE 14%以上</b><p>自己資本で稼ぐ力が強い。資本コストの目安（8%前後）を大きく上回る会社に絞る。</p></div>
+    <div><b class="n">PER 20倍以下</b><p>良い会社でも高すぎる値段では買わない。担当銘柄の41倍とは線を引く。</p></div>
+    <div><b class="n">NC比率 0.2以上</b><p>時価総額の2割以上が借金を返した後のお金。下値の支えになる。</p></div>
+  </div>
+  <h2 style="margin-top:36px;font-size:clamp(20px,2.4vw,26px)">残った3社の堀と「安い理由」</h2>
+  <div class="three" id="three"></div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:14px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);padding:18px 20px}
+.box h3{margin:0 0 8px;font-size:19px}
+.box dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}
+.box dt{color:var(--mute)}.box dd{margin:0;text-align:right}
+.box dd.t{font-weight:700;font-size:19px;border-top:1px solid var(--line);padding-top:4px}
+.box p{margin:10px 0 0;font-size:14.5px}
+</style>
+<section id="nc"><div class="w">
+  <h2>ネットキャッシュ比率の検算</h2>
+  <p class="sub">講義の式：ネットキャッシュ ＝ 流動資産 ＋ 投資有価証券 × 70% − 負債合計。NC比率 ＝ ネットキャッシュ ÷ 時価総額。</p>
+  <label for="pick" class="sub" style="display:block;margin:14px 0 4px">検算する会社</label>
+  <select id="pick"></select>
+  <div class="calc">
+    <div class="box" id="calc"></div>
+    <div class="box"><h3>講義資料の値と合うか</h3>
+      <p style="margin-top:0">ファーストリテイリングは講義の表（12月8日終値）で NC比率 <span class="n">0.05</span>。この表は12月11日終値で <span class="n">13,167 ÷ 239,525 ≒ 0.055</span>。ネットキャッシュ <span class="n">13,167</span>億円は講義の <span class="n">13,168</span>億円と1億円の端数差だけで、時価総額の日付の差を除けば一致します。</p>
+      <p>キャッシュニュートラルPER ＝ PER ×（1 − NC比率）。現金の分を差し引いた、本業だけの割安・割高を表します。グレアムの「PER × PBR」は22.5以下が割安の目安です。</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#pick-me{background:var(--blue);color:#fff}
+#pick-me .sub,#pick-me .lab{color:#d7e6f5}
+#pick-me h2{font-size:clamp(28px,3.8vw,44px);max-width:20em}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:24px 0;border-top:1px solid #ffffff55}
+@media(max-width:760px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi div{padding:12px 14px 12px 0;border-bottom:1px solid #ffffff55}
+.kpi b{display:block;font-family:Literata,serif;font-size:clamp(28px,3.6vw,40px);line-height:1.1}
+.kpi span{font-size:13.5px}
+.vs{margin:8px 0 26px}
+.vs .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.vs .bar{height:16px;background:#ffffff33}.vs .bar i{display:block;height:100%;background:#fff}
+.vs .r.wm .bar i{background:#ffd0d3}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+.why h3{font-size:20px;margin:0 0 4px;color:#fff}
+.why p{margin:0;font-size:15.5px}
+.risk{margin-top:26px;background:#ffffff14;padding:16px 20px}
+.risk ul{margin:6px 0 0;padding-left:1.2em}.risk li{margin-bottom:4px}
+#pick-me a{color:#fff}
+</style>
+<section id="pick-me"><div class="w">
+  <p class="sub" style="margin-bottom:6px">投資したい1銘柄</p>
+  <h2>ワークマン（7564）を選ぶ。ファストリと同じ「製造小売のコスト優位」を、半分以下のPERで買える</h2>
+  <div class="kpi" id="kpi"></div>
+  <p class="lab" style="margin:0;font-size:14px">PERの比較（12月11日終値・会社予想EPS）</p>
+  <div class="vs" id="vs"></div>
+  <div class="why">
+    <div><h3>1　堀がはっきりしている</h3><p>MOATの型は「コスト優位」。作業服で培った機能性を自社企画のPB商品で安く売る製造小売で、PB比率は第1四半期に74.9%（前年同期68.5%）まで上がり、粗利率の改善につながっています。プロの職人向けの評判という「ブランド」の要素も重なります。</p></div>
+    <div><h3>2　業績が伸び続けている</h3><p>2026年3月期は営業総収入1,608億円（+17.5%）、営業利益296億円（+21.7%）で2期連続の最高益。今期の中間期も営業利益189.8億円（+31.4%）と伸びが加速し、通期予想321億円に対する進捗は約59%です。</p></div>
+    <div><h3>3　手元の現金が厚く、下がりにくい</h3><p>流動資産1,384億円に対して負債合計は318億円だけ。NC比率は0.26で、時価総額の約4分の1が借金を返した後のお金です。自己資本比率は82.8%。現金分を除いたキャッシュニュートラルPERは13.7倍まで下がります。</p></div>
+    <div><h3>4　いまは「安い理由」が一時的に見える</h3><p>株価は6月3日の8,330円から、6月の冷夏で既存店売上が前年比91.2%に落ちたことと円安で急落し、12月11日は5,040円。一方で事業そのものは中間期に大幅増益でした。天気で揺れた月次を嫌った売りなら、バリュートラップ（ため込むだけで成長しない会社）とは性質が違うと考えます。</p></div>
+  </div>
+  <div class="risk"><b>買う前に確かめること・売る条件</b>
+    <ul>
+      <li>会社予想の純利益は前期比+8.3%と控えめ。この伸びで計算するとPEGレシオは約2.2で、リンチの目安では割高寄り。中間期の伸び（+30%台）が続くかが鍵です。</li>
+      <li>天候（冷夏・暖冬）と円安による仕入れ値の上昇に業績が左右されやすい。12月10日には国内大手証券が「中立」、目標株価5,300円と評価しています。</li>
+      <li>店舗が1,094店（2026年3月末）まで増え、新店の効果は薄れていくと会社自身が説明しています。既存店の月次が2か月続けて前年割れ、またはPB比率が下がり始めたら、買った理由が崩れたと判断して見直します。</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+#note ul{padding-left:1.2em;margin:10px 0 0;max-width:56em}#note li{margin-bottom:6px}
+.src{font-size:14px;padding-left:1.2em;columns:2 26em;gap:32px;margin:10px 0 0}
+.src li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px;color:var(--mute)}
+</style>
+<section id="note"><div class="w">
+  <h2>数字の注意点</h2>
+  <ul>
+    <li>決算期がそろっていません（2月・3月・8月決算が混在）。財務は各社の直近の通期決算（有価証券報告書の貸借対照表をIR BANKで確認）です。</li>
+    <li>会計基準：ファーストリテイリングはIFRS、ほかの9社は日本基準。ワークマンだけ単独決算の数字です。ファストリの流動資産・負債合計は講義資料の値を使いました。</li>
+    <li>投資有価証券は今回の資料で金額を確かめられなかったため0で計算しています。持っている会社はNC比率がこの表より少し高くなります。負債合計は流動負債＋固定負債です。</li>
+    <li>時価総額は「12月11日終値 × 発行済株式数（Yahoo!ファイナンス表示）」です。講義の式は自己株式を除く株数なので、自己株式の多い会社は時価総額がやや大きめ、NC比率はやや低めに出ます。</li>
+    <li>PER・PBR・配当利回りは12月11日終値と、Yahoo!ファイナンスの会社予想EPS・実績BPS・予想配当から計算。ROEは同ページの実績値です。</li>
+    <li>社名はYahoo!ファイナンスの表示に合わせました。アンドエスティHDは旧アダストリア、TABAYAホールディングスは証券コード7606（ユナイテッドアローズのコード）の現在の表示です。</li>
+    <li>学習用のまとめです。特定の銘柄の売買をすすめるものではありません。</li>
+  </ul>
+  <h2 style="margin-top:34px">出典（取得 2026年12月14日）</h2>
+  <ol class="src" id="srcs"></ol>
+</div></section>
+
+<footer><div class="w">iU「AIを用いた資産形成」第3回　割安株スクリーナー｜担当銘柄 9983 ファーストリテイリング</div></footer>
+
+<script>
+{
+const Y=c=>['Yahoo!ファイナンス（12/11終値・EPS・BPS・配当・ROE・株式数）','https://finance.yahoo.co.jp/quote/'+c+'.T'],I=c=>['IR BANK 貸借対照表','https://irbank.net/'+c+'/bs'];
+// 円・億円
+const D=[
+ {c:'9983',n:'ファーストリテイリング',me:1,p:75270,sh:318220968,eps:1824.94,bps:9274.27,dps:900,roe:21.20,ca:30203,li:17036,fy:'2026年8月期・IFRS',s:[Y('9983'),['講義資料 第3回（流動資産・負債合計）','https://katsuagezzz.github.io/inopro-docs/a03-1214.html'],I('9983')]},
+ {c:'8227',n:'しまむら',p:3432,sh:221479794,eps:227.90,bps:2430.87,dps:80,roe:8.99,ca:3218.87,li:661.21,fy:'2026年2月期',s:[Y('8227'),I('8227')]},
+ {c:'7564',n:'ワークマン',pk:1,p:5040,sh:81846816,eps:273.59,bps:1914.89,dps:89,roe:14.28,ca:1384.40,li:317.99,fy:'2026年3月期・単独',s:[Y('7564'),I('7564')]},
+ {c:'2670',n:'エービーシー・マート',p:3301,sh:247618938,eps:192.64,bps:1669.75,dps:80,roe:12.11,ca:3448.47,li:542.01,fy:'2026年2月期',s:[Y('2670'),I('2670')]},
+ {c:'7453',n:'良品計画',p:4848,sh:561560000,eps:137.45,bps:773.33,dps:38,roe:20.59,ca:4475.01,li:2530.34,fy:'2026年8月期',s:[Y('7453'),I('7453')]},
+ {c:'3092',n:'ZOZO',p:1181,sh:892032372,eps:56.52,bps:106.06,dps:40,roe:46.64,ca:1303.14,li:914.69,fy:'2026年3月期',s:[Y('3092'),I('3092')]},
+ {c:'2685',n:'アンドエスティHD',p:2901,sh:48800000,eps:227.29,bps:1852.89,dps:90,roe:11.98,ca:776.44,li:578.63,fy:'2026年2月期',s:[Y('2685'),I('2685')]},
+ {c:'2726',n:'パルグループHD',p:1354,sh:185088000,eps:109.55,bps:491.35,dps:40,roe:22.94,ca:1287.59,li:783.29,fy:'2026年2月期',s:[Y('2726'),I('2726')]},
+ {c:'7606',n:'TABAYA HD',p:2516,sh:29401576,eps:225.90,bps:1492.08,dps:112,roe:15.29,ca:442.92,li:293.70,fy:'2026年3月期',s:[Y('7606'),I('7606')]},
+ {c:'7545',n:'西松屋チェーン',p:1769,sh:69588856,eps:140.10,bps:1676.72,dps:33,roe:6.97,ca:1180.00,li:615.81,fy:'2026年2月期',s:[Y('7545'),I('7545')]}
+];
+for(const d of D){d.cap=d.p*d.sh/1e8;d.per=d.p/d.eps;d.pbr=d.p/d.bps;d.dy=d.dps/d.p*100;d.nc=d.ca-d.li;d.ncr=d.nc/d.cap;d.pp=d.per*d.pbr;d.cn=d.per*(1-d.ncr)}
+const M=[
+ {k:'per',l:'PER',u:'倍',dir:'max',lo:5,hi:45,st:0.5,f:1,h:'低いほど利益の割に安い'},
+ {k:'pbr',l:'PBR',u:'倍',dir:'max',lo:0.5,hi:12,st:0.1,f:1,h:'低いほど純資産の割に安い'},
+ {k:'roe',l:'ROE',u:'%',dir:'min',lo:0,hi:40,st:1,f:0,h:'高いほど稼ぐ力が強い'},
+ {k:'dy',l:'配当利回り',u:'%',dir:'min',lo:0,hi:5,st:0.1,f:1,h:'高いほど配当が多い'},
+ {k:'ncr',l:'NC比率',u:'',dir:'min',lo:-0.1,hi:0.5,st:0.01,f:2,h:'高いほど手元の現金が厚い'},
+ {k:'pp',l:'PER×PBR',u:'',dir:'max',lo:10,hi:340,st:2.5,f:1,h:'グレアムの目安は22.5以下'},
+ {k:'cn',l:'キャッシュニュートラルPER',u:'倍',dir:'max',lo:5,hi:45,st:0.5,f:1,h:'現金分を除いた本業のPER'},
+ {k:'cap',l:'時価総額',u:'億円',dir:'max',lo:500,hi:240000,st:500,f:0,h:'小さいほど見過ごされやすい'}
+];
+const P={mine:{roe:14,per:20,ncr:0.2},graham:{pp:22.5,dy:2},buffett:{roe:12,per:20,pbr:3},kiyohara:{ncr:0.2,cn:12,cap:5000},none:{}};
+const f=(v,n)=>v==null||isNaN(v)?'':v.toLocaleString('ja-JP',{minimumFractionDigits:n,maximumFractionDigits:n});
+const off=m=>m.dir==='max'?m.hi:m.lo, st={};M.forEach(m=>st[m.k]=off(m));
+const on=m=>st[m.k]!==off(m), pass=(d,m)=>!on(m)||(m.dir==='max'?d[m.k]<=st[m.k]+1e-9:d[m.k]>=st[m.k]-1e-9);
+let sk='per',sd=1;
+const ctl=document.getElementById('ctl');
+ctl.innerHTML=M.map(m=>`<div class="c" id="c-${m.k}"><label for="r-${m.k}"><span>${m.l}</span><output id="o-${m.k}"></output></label><input type="range" id="r-${m.k}" min="${m.lo}" max="${m.hi}" step="${m.st}" value="${off(m)}"><small>${m.h}</small></div>`).join('');
+const C=[{k:'n',l:'銘柄'},{k:'p',l:'株価（円）',f:0},{k:'cap',l:'時価総額（億円）',f:0},{k:'per',l:'PER（倍）',f:1},{k:'pbr',l:'PBR（倍）',f:2},{k:'roe',l:'ROE（%）',f:1},{k:'dy',l:'配当利回り（%）',f:2},{k:'ncr',l:'NC比率',f:2},{k:'pp',l:'PER×PBR',f:1},{k:'cn',l:'CN-PER（倍）',f:1},{k:'fy',l:'決算期'}];
+function render(){
+ M.forEach(m=>{const o=document.getElementById('o-'+m.k);o.textContent=on(m)?f(st[m.k],m.f)+m.u+(m.dir==='max'?' 以下':' 以上'):'条件なし';document.getElementById('c-'+m.k).classList.toggle('on',on(m))});
+ const any=M.some(on);D.forEach(d=>d.ok=any&&M.every(m=>pass(d,m)));
+ const rows=D.slice().sort((a,b)=>{const x=a[sk],y=b[sk];return typeof x==='string'?sd*x.localeCompare(y,'ja'):sd*(x-y)});
+ document.getElementById('hd').innerHTML=C.map(c=>`<th${c.k===sk?` aria-sort="${sd>0?'ascending':'descending'}"`:''}><button type="button" data-k="${c.k}">${c.l}${c.k===sk?(sd>0?' ▲':' ▼'):''}</button></th>`).join('');
+ document.getElementById('tb').innerHTML=rows.map(d=>`<tr class="${d.ok?'hit':''}${d.me?' me':''}"><td><span class="nm">${d.n}</span>${d.me?'<span class="tag me">担当</span>':''}${d.pk?'<span class="tag pk">投資先</span>':''}<span class="cd n">${d.c}</span></td><td class="n">${f(d.p,0)}</td>`+['cap','per','pbr','roe','dy','ncr','pp','cn'].map(k=>{const m=M.find(x=>x.k===k),c=C.find(x=>x.k===k);return `<td class="n${m&&on(m)&&pass(d,m)?' ok':''}">${f(d[k],c.f)}</td>`}).join('')+`<td style="text-align:left">${d.fy}</td></tr>`).join('');
+ const h=D.filter(d=>d.ok);
+ document.getElementById('hits').textContent=any?h.length+'社':'—';
+ document.getElementById('hitn').textContent=any?(h.length?'条件に合う：'+h.map(d=>d.n).join('、'):'条件に合う会社はありません。条件をゆるめてみてください。'):'流派のボタンを押すか、スライダーで条件を決めてください。';
+ document.querySelectorAll('.pre button').forEach(b=>{const p=P[b.dataset.p];b.setAttribute('aria-pressed',String(M.every(m=>p[m.k]!=null?st[m.k]===p[m.k]:!on(m))))});
+}
+ctl.addEventListener('input',e=>{st[e.target.id.slice(2)]=parseFloat(e.target.value);render()});
+document.querySelector('.pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.p];M.forEach(m=>{st[m.k]=p[m.k]!=null?p[m.k]:off(m);document.getElementById('r-'+m.k).value=st[m.k]});render()});
+document.getElementById('hd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k===sk)sd=-sd;else{sk=k;sd=(M.find(m=>m.k===k)||{}).dir==='min'?-1:1}render()});
+// 検算
+const pick=document.getElementById('pick');
+pick.innerHTML=D.map((d,i)=>`<option value="${i}">${d.n}（${d.c}）</option>`).join('');
+const calc=()=>{const d=D[+pick.value];document.getElementById('calc').innerHTML=`<h3>${d.n}　${d.fy}</h3><dl><dt>流動資産</dt><dd class="n">${f(d.ca,0)}億円</dd><dt>投資有価証券 × 70%</dt><dd>未確認（0で計算）</dd><dt>負債合計</dt><dd class="n">−${f(d.li,0)}億円</dd><dt>ネットキャッシュ</dt><dd class="n t">${f(d.nc,0)}億円</dd><dt>時価総額（12/11）</dt><dd class="n">${f(d.cap,0)}億円</dd><dt>NC比率</dt><dd class="n t">${f(d.ncr,3)}</dd></dl><p class="n">${f(d.nc,0)} ÷ ${f(d.cap,0)} ＝ ${f(d.ncr,3)}　／　CN-PER ＝ ${f(d.per,1)} ×（1 − ${f(d.ncr,3)}）＝ ${f(d.cn,1)}倍</p>`};
+pick.addEventListener('change',calc);
+// 残った3社
+const T=[
+ {c:'7564',moat:'コスト優位（＋ブランド）。作業服の機能性を自社PBで安く作る製造小売。PB比率74.9%。',why:'6月の冷夏で月次が前年割れし、円安も重なって高値から約4割下落。会社予想の増益率が+8%台と控えめなことも重し。事業は中間期に営業利益+31%で、トラップの可能性は低めと見る。'},
+ {c:'2726',moat:'ブランド（3COINSなど多ブランド）。雑貨と衣料をまたぐ品ぞろえで若い客層を集める。',why:'ブランドの流行に業績が左右されやすく、市場は成長の持続に慎重。NC比率0.20は条件ぎりぎりで、PBRは2.8倍と純資産の割には安くない。'},
+ {c:'7606',moat:'ブランド（セレクトショップの編集力）。仕入れ品が多く、製造小売ほどのコスト優位はない。',why:'時価総額約740億円の小型株で機関投資家に見過ごされやすい。高価格帯の衣料は景気と天候に敏感。NC比率0.20も条件ぎりぎりで、条件を少し厳しくすると外れる。'}
+];
+document.getElementById('three').innerHTML=T.map(t=>{const d=D.find(x=>x.c===t.c);return `<article><h3>${d.n}</h3><p class="n" style="margin:0;font-size:14px;color:var(--mute)">PER ${f(d.per,1)}倍｜ROE ${f(d.roe,1)}%｜NC比率 ${f(d.ncr,2)}</p><dl><dt>堀（MOATの型）</dt><dd>${t.moat}</dd><dt>安い理由</dt><dd>${t.why}</dd></dl></article>`}).join('');
+// ワークマン
+const w=D.find(d=>d.pk),fr=D.find(d=>d.me);
+document.getElementById('kpi').innerHTML=[[f(w.per,1)+'倍','PER（ファストリ '+f(fr.per,1)+'倍）'],[f(w.roe,1)+'%','ROE（実績・単独）'],[f(w.ncr,2),'NC比率（ファストリ '+f(fr.ncr,2)+'）'],[f(w.cn,1)+'倍','キャッシュニュートラルPER']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+const mx=Math.max(...D.map(d=>d.per));
+document.getElementById('vs').innerHTML=D.slice().sort((a,b)=>b.per-a.per).map(d=>`<div class="r${d.pk?' wm':''}"><span>${d.n}</span><div class="bar"><i style="width:${d.per/mx*100}%"></i></div><span class="n">${f(d.per,1)}</span></div>`).join('');
+// 出典
+const seen=new Set(),src=[];D.forEach(d=>d.s.forEach(([t,u])=>{if(!seen.has(u)){seen.add(u);src.push(`<li><a href="${u}">${d.n}：${t}</a></li>`)}}));
+[['ワークマン 2026年3月期決算（WWDJAPAN、店舗数・最高益）','https://www.wwdjapan.com/articles/2398722'],['ワークマン 2027年3月期 第1四半期決算（PB比率・既存店）','https://www.gyokaidigest.com/companies/workman/report/2027-Q1'],['ワークマン 月次前年比速報 2026年6月度（適時開示）','https://www2.jpx.co.jp/disc/75640/140120260701585861.pdf'],['ワークマン 株価急落の要因（マネーポストWEB）','https://www.moneypost.jp/1431910'],['ワークマン 2027年3月期の計画（ネットショップ担当者フォーラム）','https://netshop.impress.co.jp/n/2026/05/14/16059'],['2026年6月度 既存店売上（FASHIONSNAP、旧アダストリアの社名）','https://www.fashionsnap.com/article/2026-07-06/monthly-achievement-26-june/']].forEach(([t,u])=>src.push(`<li><a href="${u}">${t}</a></li>`));
+document.getElementById('srcs').innerHTML=src.join('');
+render();calc();
+}
+</script>
+</body>
+</html>

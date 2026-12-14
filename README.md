@@ -8,6 +8,7 @@
 | `outlook.html` | 5社の2027年見通し比較（BlackRock / J.P.モルガンAM / GS / 野村AM / Vanguard）（手順2） |
 | `stocks.html` | 3銘柄の指標カード・一覧表・PER×ROE検算（手順3） |
 | `about.html` | 更新履歴と自動更新のしくみ |
+| `screener.html` | 第3回：担当銘柄ファーストリテイリングと同業9社の割安株スクリーナー、投資したい銘柄（ワークマン） |
 
 ## GitHub Pages で公開する
 
